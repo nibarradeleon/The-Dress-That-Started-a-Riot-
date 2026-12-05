@@ -1,4 +1,4 @@
-# Exhibition 001 — The Dress That Started a Riot
+# Exhibition 001: The Dress That Started a Riot
 
 An interactive exhibition on the 1960s miniskirt, youth culture, and changing
 social norms. Part of **Objects of Interest**, a collection of interactive
