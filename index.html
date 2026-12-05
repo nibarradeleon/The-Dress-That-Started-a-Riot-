@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dress That Started a Riot — Exhibition 001 | Objects of Interest</title>
+  <meta name="description" content="An interactive exhibition on the 1960s miniskirt, youth culture, and changing social norms.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="kicker">Objects of Interest · Exhibition 001</p>
+    <h1>The Dress That Started a Riot</h1>
+    <p class="subtitle">The 1960s miniskirt, youth culture, and changing social norms.</p>
+  </header>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <p>In the mid-1960s, a skirt got shorter — and the world argued about it.
+      The miniskirt was never just a hemline. It was young people dressing for
+      themselves, women claiming public space, and a generation deciding that
+      the old rules about who gets to be seen no longer applied.</p>
+      <p>This exhibition starts with the hemline. Drag the slider and watch a
+      century of skirts rise and fall.</p>
+    </section>
+
+    <!-- HEMLINE SLIDER — the signature interaction -->
+    <section class="slider-section" aria-labelledby="slider-heading">
+      <h2 id="slider-heading">The Hemline Slider</h2>
+      <p class="hint">Drag through the decades. Watch the hemline move.</p>
+
+      <div class="slider-stage">
+        <svg class="figure" viewBox="0 0 200 340" role="img"
+             aria-label="A stylized figure whose skirt length changes with the decade">
+          <!-- head -->
+          <circle cx="100" cy="34" r="20" class="figure-skin"/>
+          <!-- torso -->
+          <path d="M78 58 L122 58 L116 150 L84 150 Z" class="figure-dress"/>
+          <!-- skirt: its height is set by JavaScript -->
+          <polygon id="skirt" points="84,150 116,150 132,300 68,300" class="figure-dress"/>
+          <!-- legs -->
+          <line x1="92" y1="300" x2="92" y2="330" class="figure-leg" id="leg-left"/>
+          <line x1="108" y1="300" x2="108" y2="330" class="figure-leg" id="leg-right"/>
+          <!-- hemline marker -->
+          <line id="hemline" x1="60" y1="300" x2="140" y2="300" class="hemline"/>
+        </svg>
+
+        <div class="slider-readout">
+          <p class="decade" id="decade-label">1960s</p>
+          <p class="hem" id="hem-label">Mid-thigh</p>
+          <p class="fact" id="fact-label">Mary Quant's King's Road shop puts the miniskirt on the street — and the world argues about it.</p>
+        </div>
+      </div>
+
+      <label class="slider-label" for="decade-slider">Decade</label>
+      <input type="range" id="decade-slider" min="0" max="5" step="1" value="4"
+             aria-describedby="decade-label">
+      <div class="slider-ticks" aria-hidden="true">
+        <span>1920s</span><span>1930s</span><span>1940s</span>
+        <span>1950s</span><span>1960s</span><span>1970s</span>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="stories" aria-labelledby="stories-heading">
+      <h2 id="stories-heading">Three stories behind the skirt</h2>
+      <p class="hint">Click a card to read it.</p>
+
+      <article class="story-card">
+        <button class="story-toggle" aria-expanded="false">
+          <span class="story-title">Mary Quant &amp; the King&rsquo;s Road</span>
+          <span class="story-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="story-body" hidden>
+          <p>In 1955, Mary Quant opened Bazaar on the King&rsquo;s Road in Chelsea,
+          London. By the mid-1960s her short skirts — named, she said, after her
+          favourite car, the Mini — were the uniform of a generation that had money,
+          music, and no interest in dressing like their mothers. Quant didn&rsquo;t
+          invent short skirts alone, but she made them a movement.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <button class="story-toggle" aria-expanded="false">
+          <span class="story-title">Courr&egrave;ges &amp; Paris</span>
+          <span class="story-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="story-body" hidden>
+          <p>In 1964, Andr&eacute; Courr&egrave;ges showed short, white, futuristic
+          dresses in Paris — and claimed the miniskirt as his invention. Quant
+          disagreed, loudly. Historians still argue over who got there first.
+          The honest answer is that the miniskirt had many parents, and the
+          argument itself is part of the story: a fashion idea became a fight
+          about who gets credit.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <button class="story-toggle" aria-expanded="false">
+          <span class="story-title">A skirt as a statement</span>
+          <span class="story-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="story-body" hidden>
+          <p>The miniskirt arrived with the baby boomers, the pill, and a youth
+          culture that refused to wait its turn. Schools banned it. Workplaces
+          banned it. Newspapers scolded it. And young women kept wearing it —
+          because the argument was never really about fabric. It was about who
+          decides what a woman&rsquo;s body is allowed to do in public.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Myth-busting quiz</h2>
+      <p class="hint">Fact or legend? Three questions.</p>
+
+      <div class="quiz-question" data-answer="quant">
+        <p class="quiz-q">1. Who is most often credited with popularizing the miniskirt?</p>
+        <button data-choice="quant">Mary Quant</button>
+        <button data-choice="chanel">Coco Chanel</button>
+        <button data-choice="dior">Christian Dior</button>
+        <p class="quiz-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="quiz-question" data-answer="1960s">
+        <p class="quiz-q">2. In which decade did hemlines reach mid-thigh?</p>
+        <button data-choice="1920s">1920s</button>
+        <button data-choice="1960s">1960s</button>
+        <button data-choice="1980s">1980s</button>
+        <p class="quiz-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="quiz-question" data-answer="car">
+        <p class="quiz-q">3. Mary Quant said she named the miniskirt after…</p>
+        <button data-choice="car">Her favourite car, the Mini</button>
+        <button data-choice="sister">Her younger sister</button>
+        <button data-choice="street">A street in Paris</button>
+        <p class="quiz-feedback" aria-live="polite"></p>
+      </div>
+
+      <p class="quiz-score" id="quiz-score" aria-live="polite"></p>
+    </section>
+
+    <!-- NEXT STEPS -->
+    <section class="next">
+      <h2>What&rsquo;s next</h2>
+      <ol>
+        <li>Customize the visual identity — make the colors and type yours.</li>
+        <li>Grow the slider with more decades and better research.</li>
+        <li>Add more stories, with sources.</li>
+        <li>Expand the quiz — and check every answer against a source.</li>
+        <li>Polish, then call it published. Three finished exhibitions beat ten unfinished ones.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Objects of Interest · Exhibition 001 · Built while learning with The Odin Project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

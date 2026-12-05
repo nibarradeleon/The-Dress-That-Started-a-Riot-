@@ -1,0 +1,148 @@
+/* Exhibition 001 — The Dress That Started a Riot
+   Palette: warm ivory, oxblood red, black type, orange illustrations. */
+
+:root {
+  --ivory: #F7F2E8;
+  --ink: #252321;
+  --oxblood: #641E25;
+  --oxblood-light: #85313B;
+  --orange: #E8632C;
+  --stone: #B7AA9A;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+h1, h2, .kicker, .decade {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0.2em 0; color: var(--oxblood); }
+h2 { font-size: 1.5rem; color: var(--oxblood); margin-top: 2.5rem; }
+
+p, li, button, label { font-family: "Helvetica Neue", Arial, sans-serif; }
+
+.site-header, main, .site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header { padding-top: 48px; border-bottom: 3px solid var(--oxblood); }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: var(--oxblood-light);
+  margin: 0;
+}
+.subtitle { font-size: 1.15rem; color: #555; }
+
+section { margin-bottom: 16px; }
+.hint { color: #666; font-size: 0.95rem; }
+
+/* --- Hemline slider --- */
+.slider-stage {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.figure { width: 160px; flex: none; }
+.figure-skin { fill: #E8C39A; }
+.figure-dress { fill: var(--oxblood); }
+.figure-leg { stroke: #E8C39A; stroke-width: 7; stroke-linecap: round; }
+.hemline { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 6 4; }
+
+.slider-readout { flex: 1; min-width: 220px; }
+.decade { font-size: 2rem; margin: 0; color: var(--oxblood); }
+.hem { font-weight: bold; margin: 4px 0; }
+.fact { margin: 8px 0 0; }
+
+.slider-label { font-weight: bold; }
+input[type="range"] { width: 100%; accent-color: var(--oxblood); }
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* --- Story cards --- */
+.story-card {
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.story-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+.story-toggle:hover { color: var(--oxblood); }
+.story-plus { font-size: 1.4rem; color: var(--orange); }
+.story-body { padding: 0 18px 16px; }
+.story-body p { margin: 0; }
+
+/* --- Quiz --- */
+.quiz-question {
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.quiz-q { font-weight: bold; margin-top: 0; }
+.quiz-question button {
+  margin: 4px 6px 4px 0;
+  padding: 8px 14px;
+  border: 1px solid var(--oxblood);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--oxblood);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.quiz-question button:hover { background: var(--oxblood); color: var(--white); }
+.quiz-question button:disabled { opacity: 0.55; cursor: default; }
+.quiz-question button.correct { background: var(--oxblood); color: var(--white); }
+.quiz-question button.wrong { background: #E8E0D2; color: #888; border-color: #CCC; }
+.quiz-feedback { font-weight: bold; margin: 8px 0 0; }
+.quiz-score { font-size: 1.1rem; font-weight: bold; color: var(--oxblood); }
+
+/* --- Next steps + footer --- */
+.next ol { padding-left: 22px; }
+.next li { margin-bottom: 6px; }
+
+.site-footer {
+  border-top: 3px solid var(--oxblood);
+  margin-top: 40px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+  font-size: 0.9rem;
+  color: #666;
+}
